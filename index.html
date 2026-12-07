@@ -36,6 +36,10 @@
       :root {
         --primary: #00e5ff;
         --secondary: #7c4dff;
+        --auxiliar1: #0b101e;
+        --auxiliar2: #108288;
+        --m1: #0f072c;
+        --m2: #102d2f;
         --dark: #050816;
         --glass: rgba(255, 255, 255, 0.06);
         --text: #ffffff;
@@ -138,8 +142,8 @@
       /* SOCIAL ICONS */
       /* ========================= */
       .social-icons a {
-        width: 50px;
-        height: 50px;
+        width: 60px;
+        height: 60px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -148,6 +152,7 @@
         background: rgba(255, 255, 255, 0.08);
         color: white;
         transition: 0.4s;
+        text-decoration: none;
       }
 
       .social-icons a:hover {
@@ -155,6 +160,13 @@
         background: var(--primary);
         color: black;
         box-shadow: 0 0 20px var(--primary);
+        text-decoration: none;
+      }
+
+      .social-icons a i {
+        font-size: 1.85rem; /* Sube o baja este valor según el tamaño que quieras */
+        line-height: 1;
+        text-decoration: none;
       }
 
       /* ========================= */
@@ -164,7 +176,7 @@
         padding: 12px 30px;
         border-radius: 15px;
         border: none;
-        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        background: linear-gradient(45deg, var(--auxiliar1), var(--auxiliar2));
         color: white;
         font-weight: bold;
         transition: 0.4s;
@@ -379,11 +391,7 @@
       /* MODALES DE PROYECTOS */
       /* ========================= */
       .custom-modal {
-        background: linear-gradient(
-          135deg,
-          rgba(5, 8, 22, 0.97),
-          rgba(17, 24, 39, 0.97)
-        );
+        background: #0b101e;
         border: 1px solid rgba(0, 229, 255, 0.3);
         border-radius: 25px;
         backdrop-filter: blur(15px);
@@ -419,10 +427,62 @@
       /* ========================= */
       .project-links {
         display: flex;
-        flex-direction: column;
-        gap: 15px;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 28px;
+        padding: 20px 0;
+        background-color: transparent;
       }
 
+      .project-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        background-color: transparent;
+      }
+
+      .project-icon img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        background-color: transparent;
+        filter: grayscale(100%) contrast(170%);
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .icon-circle {
+        width: 118px;
+        height: 118px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--m1), var(--m2));
+        box-shadow: 0 0 20px rgba(173, 170, 170, 0.3);
+      }
+
+      .project-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #fffcfc;
+        text-align: center;
+        transition:
+          opacity 0.25s ease,
+          text-decoration 0.25s ease;
+      }
+
+      .project-icon:hover img {
+        transform: translateY(-3px);
+        opacity: 0.75;
+      }
+
+      .project-icon:hover .project-label {
+        text-decoration: underline;
+      }
       /* ========================= */
       /* BOTONES DEL MODAL */
       /* ========================= */
@@ -777,6 +837,17 @@
           margin-top: 5px;
         }
       }
+
+      .is-locked {
+        opacity: 0.55;
+        cursor: not-allowed;
+        pointer-events: auto; /* Mantiene el cursor y el aviso del clic bloqueado */
+      }
+
+      .shake-lock {
+        transform: translateX(-3px);
+        transition: transform 0.1s ease;
+      }
     </style>
   </head>
 
@@ -996,9 +1067,8 @@
               </p>
               <button
                 type="button"
-                class="btn btn-custom w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalMachineLearning"
+                class="btn btn-custom is-locked"
+                aria-disabled="true"
               >
                 Ver Proyectos
               </button>
@@ -1046,9 +1116,8 @@
               </p>
               <button
                 type="button"
-                class="btn btn-custom w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalEducacionDigital"
+                class="btn btn-custom is-locked"
+                aria-disabled="true"
               >
                 Ver Proyectos
               </button>
@@ -1082,17 +1151,46 @@
           </div>
           <div class="modal-body">
             <div class="project-links">
-              <a href="#" target="_blank" class="btn btn-custom w-100">
-                <i class="fab fa-github"></i>
-                Proyecto 1
+              <a
+                href="https://github.com/tu-usuario/proyecto1"
+                target="_blank"
+                class="project-icon"
+              >
+                <div class="icon-circle">
+                  <img
+                    src="https://ejemplo.com/ruta/icono-proyecto1.png"
+                    alt="Proyecto 1"
+                  />
+                </div>
+                <span class="project-label">Proyecto 1</span>
               </a>
-              <a href="#" target="_blank" class="btn btn-custom w-100">
-                <i class="fas fa-brain"></i>
-                Proyecto 2
+
+              <a
+                href="https://tu-enlace-proyecto2.com"
+                target="_blank"
+                class="project-icon"
+              >
+                <div class="icon-circle">
+                  <img
+                    src="https://ejemplo.com/ruta/icono-proyecto2.svg"
+                    alt="Proyecto 2"
+                  />
+                </div>
+                <span class="project-label">Proyecto 2</span>
               </a>
-              <a href="#" target="_blank" class="btn btn-custom w-100">
-                <i class="fas fa-robot"></i>
-                Proyecto 3
+
+              <a
+                href="https://tu-enlace-proyecto3.com"
+                target="_blank"
+                class="project-icon"
+              >
+                <div class="icon-circle">
+                  <img
+                    src="https://ejemplo.com/ruta/icono-proyecto3.png"
+                    alt="Proyecto 3"
+                  />
+                </div>
+                <span class="project-label">Proyecto 3</span>
               </a>
             </div>
           </div>
@@ -1128,18 +1226,47 @@
               <a
                 href="https://teenmissionsperu.org/"
                 target="_blank"
-                class="btn btn-custom w-100"
+                class="project-icon"
               >
-                <i class="fas fa-globe"></i>
-                Proyecto Web 1- Teen Missions Perú
+                <div class="icon-circle">
+                  <img
+                    src="https://res.cloudinary.com/yzcnavzg/image/upload/v1796615183/tmpicono.svg"
+                    alt="Proyecto 1"
+                  />
+                </div>
+                <span class="project-label"
+                  >Teen Missions Peru-Organizacional</span
+                >
               </a>
-              <a href="#" target="_blank" class="btn btn-custom w-100">
-                <i class="fab fa-github"></i>
-                Proyecto Web 2
+
+              <a
+                href="https://comunidad2220.org"
+                target="_blank"
+                class="project-icon"
+              >
+                <div class="icon-circle">
+                  <img
+                    src="https://res.cloudinary.com/yzcnavzg/image/upload/v1796615183/comunidad2220icono.svg"
+                    alt="Proyecto 2"
+                  />
+                </div>
+                <span class="project-label">Comunidad 2220-Organizacional</span>
               </a>
-              <a href="#" target="_blank" class="btn btn-custom w-100">
-                <i class="fas fa-code"></i>
-                Proyecto Web 3
+
+              <a
+                href="https://furnitureoneexpert.com"
+                target="_blank"
+                class="project-icon"
+              >
+                <div class="icon-circle">
+                  <img
+                    src="https://res.cloudinary.com/yzcnavzg/image/upload/v1796617735/favicon_logo_1.svg"
+                    alt="Proyecto 3"
+                  />
+                </div>
+                <span class="project-label"
+                  >Furniture One Expert-Ecommerce</span
+                >
               </a>
             </div>
           </div>
@@ -1799,6 +1926,21 @@
 
           return div.innerHTML;
         }
+      });
+
+      document.querySelectorAll(".is-locked").forEach((btn) => {
+        btn.addEventListener(
+          "click",
+          (event) => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            // Opcional: feedback visual temporal sin abrir el modal
+            btn.classList.add("shake-lock");
+            setTimeout(() => btn.classList.remove("shake-lock"), 350);
+          },
+          true,
+        ); // true captura el evento antes que otros listeners
       });
     </script>
 
