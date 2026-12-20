@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portafolio | Roger Luigi Rodriguez Galán</title>
+    <title>Portafolio | Luigi Rodriguez |</title>
     <!-- Bootstrap -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -239,10 +239,22 @@
       /* ========================= */
       /* CAROUSEL */
       /* ========================= */
+      .carousel {
+        position: relative;
+        max-width: 100%;
+      }
+
+      .carousel-inner {
+        border-radius: 25px;
+        overflow: hidden;
+      }
+
       .carousel-inner img {
-        height: 600px;
+        width: 100%;
+        height: 550px;
         object-fit: cover;
         border-radius: 25px;
+        transition: height 0.3s ease;
       }
 
       .carousel-item {
@@ -252,24 +264,89 @@
       .carousel-item::before {
         content: "";
         position: absolute;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         border-radius: 25px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.75),
+          transparent 60%
+        );
+        pointer-events: none; /* Evita bloquear clics en enlaces o botones internos */
+        z-index: 1;
+      }
+
+      .carousel-caption {
+        z-index: 2;
       }
 
       .imagen-top {
-        height: 600px !important;
+        height: 550px !important;
         object-fit: contain;
         object-position: top;
+        background-color: rgba(
+          11,
+          16,
+          30,
+          0.8
+        ); /* Fondo oscuro sutil para imágenes verticales */
       }
 
-      .carousel-control-prev {
-        left: -100px;
+      /* Botones de navegación en escritorio amplio */
+      @media (min-width: 1200px) {
+        .carousel-control-prev {
+          left: -70px;
+          width: 50px;
+        }
+
+        .carousel-control-next {
+          right: -70px;
+          width: 50px;
+        }
       }
 
-      .carousel-control-next {
-        right: -100px;
+      /* Tablets y laptops pequeñas (evita que los controles se salgan de la pantalla) */
+      @media (max-width: 1199.98px) {
+        .carousel-control-prev {
+          left: 10px;
+          width: 45px;
+        }
+
+        .carousel-control-next {
+          right: 10px;
+          width: 45px;
+        }
+
+        .carousel-inner img,
+        .imagen-top {
+          height: 450px !important;
+        }
+      }
+
+      /* Móviles */
+      @media (max-width: 767.98px) {
+        .carousel-inner,
+        .carousel-inner img,
+        .carousel-item::before {
+          border-radius: 18px;
+        }
+
+        .carousel-inner img,
+        .imagen-top {
+          height: 300px !important;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+          width: 38px;
+        }
+      }
+
+      /* Móviles muy pequeños */
+      @media (max-width: 480px) {
+        .carousel-inner img,
+        .imagen-top {
+          height: 240px !important;
+        }
       }
 
       /* ========================= */
@@ -294,10 +371,6 @@
         .profile-pic {
           width: 160px;
           height: 160px;
-        }
-
-        .carousel-inner img {
-          height: 300px;
         }
 
         .glass-container {
@@ -399,6 +472,7 @@
           0 0 30px rgba(0, 229, 255, 0.2),
           0 20px 60px rgba(0, 0, 0, 0.6);
         color: white;
+        
       }
 
       /* ========================= */
@@ -900,18 +974,26 @@
             </div>
             <div class="col-lg-8">
               <h1 class="hero-title">
-                Roger Luigi
+                Luigi
                 <span>Rodriguez</span>
               </h1>
               <h3 class="typing mb-4">
                 <span id="typed"></span>
               </h3>
               <p class="mb-4">
-                Instructor SENATI | Desarrollador FullStack | Machine Learning |
-                TensorFlow | Flask | Docente Preuniversitario | Innovador
+                • FullStack Developer • Monitor MINEDU • Docente Preuniversitario • Instructor SENATI • Innovador
                 Tecnológico
               </p>
               <div class="social-icons">
+                <!-- WHATSAPP -->
+                <a
+                  href="https://wa.me/51978883441"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                >
+                  <i class="fab fa-whatsapp"></i>
+                </a>
                 <!-- FACEBOOK -->
                 <a
                   href="https://www.facebook.com/aloneluigi"
@@ -1136,7 +1218,7 @@
       aria-labelledby="modalMachineLearningLabel"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content custom-modal">
           <div class="modal-header">
             <h5 class="modal-title" id="modalMachineLearningLabel">
@@ -1208,7 +1290,7 @@
       aria-hidden="true"
     >
       ```
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content custom-modal">
           <div class="modal-header">
             <h5 class="modal-title" id="modalDesarrolloWebLabel">
@@ -1285,7 +1367,7 @@
       aria-hidden="true"
     >
       ```
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content custom-modal">
           <div class="modal-header">
             <h5 class="modal-title" id="modalEducacionDigitalLabel">
@@ -1953,11 +2035,13 @@
       // Typed
       new Typed("#typed", {
         strings: [
-          "Instructor SENATI",
-          "Desarrollador FullStack",
-          "Especialista en Machine Learning",
-          "Docente PreUniversitario",
-          "Innovador Tecnológico",
+          "Systems Engineer",
+          "FullStack Developer",
+          "Machine Learning",
+          "Node-React-NextJs",
+          "Agents AI",
+          "Data Science",
+          "Python Developer",
         ],
         typeSpeed: 60,
         backSpeed: 40,
